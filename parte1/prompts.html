@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevIA - Engenharia de Prompt</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Dev<span class="text-info">IA</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Conteúdo</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="modelos.html">Comparativo de Modelos</a></li>
+              <li><a class="dropdown-item active" href="prompts.html">Engenharia de Prompt</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="boas-praticas.html">Boas Práticas e Ética</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <h1 class="mb-3">Engenharia de Prompt para Código</h1>
+    <p class="text-muted">Clique em cada técnica para ver a explicação e um exemplo.</p>
+
+    <div class="accordion" id="tecnicas">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#t1">1. Dê contexto</button>
+        </h2>
+        <div id="t1" class="accordion-collapse collapse show" data-bs-parent="#tecnicas">
+          <div class="accordion-body">
+            Informe linguagem, framework e objetivo.
+            <pre class="exemplo">"Estou usando JavaScript puro. Crie uma função que valide um e-mail e retorne true ou false."</pre>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t2">2. Mostre exemplos</button>
+        </h2>
+        <div id="t2" class="accordion-collapse collapse" data-bs-parent="#tecnicas">
+          <div class="accordion-body">
+            Exemplos de entrada e saída reduzem ambiguidades.
+            <pre class="exemplo">"Entrada: 'joao silva' → Saída: 'Joao Silva'. Escreva a função."</pre>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t3">3. Peça passo a passo</button>
+        </h2>
+        <div id="t3" class="accordion-collapse collapse" data-bs-parent="#tecnicas">
+          <div class="accordion-body">
+            Pedir que a IA explique o raciocínio ajuda a encontrar erros.
+            <pre class="exemplo">"Explique passo a passo por que este loop nunca termina e depois corrija."</pre>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t4">4. Defina o formato da resposta</button>
+        </h2>
+        <div id="t4" class="accordion-collapse collapse" data-bs-parent="#tecnicas">
+          <div class="accordion-body">
+            Diga como quer receber o resultado.
+            <pre class="exemplo">"Responda apenas com o código, sem explicações, com comentários em português."</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h4 mt-5">Monte seu prompt</h2>
+    <form id="form-prompt" class="row g-3">
+      <div class="col-12 col-md-4">
+        <input type="text" id="linguagem" class="form-control" placeholder="Linguagem (ex: Python)" required>
+      </div>
+      <div class="col-12 col-md-8">
+        <input type="text" id="tarefa" class="form-control" placeholder="Tarefa (ex: ler um arquivo CSV)" required>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-dark">Gerar prompt</button>
+      </div>
+    </form>
+    <div id="resultado-prompt" class="alert alert-success mt-3 d-none"></div>
+  </main>
+
+  <footer class="bg-dark text-white-50 text-center py-3">
+    <small>DevIA &copy; <span id="ano"></span> — Trabalho de Desenvolvimento Web</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

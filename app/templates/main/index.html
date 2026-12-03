@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+
+{% block hero %}
+<header class="hero text-white text-center d-flex align-items-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">IA no fluxo de trabalho do desenvolvedor</h1>
+    <p class="lead">Compare modelos, escreva prompts melhores e use IA com responsabilidade.</p>
+    <a href="{{ url_for('modelos.index') }}" class="btn btn-info btn-lg mt-3">Começar</a>
+  </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  {% for card in cards %}
+  <div class="col-12 col-md-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ card.titulo }}</h5>
+        <p class="card-text">{{ card.texto }}</p>
+        <a href="{{ url_for(card.endpoint) }}" class="btn btn-outline-dark mt-auto">{{ card.botao }}</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
