@@ -1,0 +1,103 @@
+# DevIA – IA no fluxo de trabalho do desenvolvedor
+
+Aplicação Web em Flask (Trabalho 2 de Desenvolvimento Web) que transforma o site estático do Trabalho 1
+em uma aplicação dinâmica com persistência de dados.
+
+- **Aplicação em execução:** _link do PythonAnywhere_
+- **Código:** _link do GitHub_
+
+## Grupo
+
+**Nome do grupo:** _a definir_
+
+| Integrante | Responsabilidade |
+|---|---|
+| Jorge | Base do projeto: estrutura, configuração (`.env`), banco, log, template base, página inicial, deploy e README |
+| Touchon | Comparativo de Modelos (`app/modelos`): model `ModeloIA`, form `ModeloForm`, CRUD |
+| Theodoro | Engenharia de Prompt (`app/prompts`): models `Tecnica` e `Prompt`, form `PromptForm`, histórico |
+| Luis | Boas Práticas (`app/praticas`): models `ItemChecklist` e `Avaliacao`, form `ChecklistForm`, histórico |
+| Murilo | Contato (`app/contato`): model `Mensagem`, form `ContatoForm`; páginas de erro (`app/erros`) |
+
+## Tecnologias
+
+Flask, Jinja2, Flask-WTF, Flask-SQLAlchemy (SQLite), python-dotenv, Bootstrap 5 e logging do Python.
+
+## Organização da aplicação
+
+```
+devia/
+├── app/
+│   ├── __init__.py        # create_app(): configuração, banco, CSRF, log e registro dos blueprints
+│   ├── config.py          # configurações lidas do arquivo .env
+│   ├── extensions.py      # instâncias compartilhadas: db (SQLAlchemy) e csrf
+│   ├── main/              # página inicial (/)
+│   ├── modelos/           # comparativo de modelos de IA (/modelos)
+│   ├── prompts/           # engenharia de prompt (/prompts)
+│   ├── praticas/          # boas práticas e checklist (/boas-praticas)
+│   ├── contato/           # contato e sugestões (/contato)
+│   ├── erros/             # páginas de erro 404 e 500
+│   ├── templates/         # base.html + uma pasta de templates por blueprint
+│   └── static/            # css/ e js/
+├── parte1/                # HTML original do Trabalho 1 (referência)
+├── logs/app.log           # log da aplicação (gerado ao executar)
+├── seed.py                # popula o banco com dados iniciais
+├── run.py                 # ponto de entrada para desenvolvimento
+├── requirements.txt
+└── .env.example
+```
+
+Cada blueprint segue o mesmo padrão:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `__init__.py` | cria o `Blueprint` e importa rotas e models |
+| `routes.py` | rotas (views) |
+| `models.py` | models SQLAlchemy |
+| `forms.py` | formulários Flask-WTF |
+| `seed.py` | função `seed()` com dados iniciais |
+
+### Log
+
+O log é configurado em `app/__init__.py`: as mensagens vão para o console e para `logs/app.log`
+(arquivo com rotação de 1 MB e 5 cópias). Toda requisição é registrada em nível DEBUG, e as ações de
+criação, edição e exclusão são registradas em nível INFO. O nível pode ser alterado pela variável
+`LOG_LEVEL` no `.env`.
+
+## Como executar localmente
+
+```bash
+python -m venv venv
+# Windows: venv\Scripts\activate    |    Linux/Mac: source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env               # e edite a SECRET_KEY
+python seed.py
+python run.py
+```
+
+Acesse http://127.0.0.1:5000.
+
+## Guia do usuário
+
+### Página inicial
+A página inicial apresenta o site e tem atalhos para cada seção. O menu superior dá acesso a todas
+as páginas; em telas pequenas ele fica recolhido no botão ☰.
+
+### Comparativo de Modelos
+<!-- modelos:inicio -->
+_Em construção._
+<!-- modelos:fim -->
+
+### Engenharia de Prompt
+<!-- prompts:inicio -->
+_Em construção._
+<!-- prompts:fim -->
+
+### Boas Práticas e Ética
+<!-- praticas:inicio -->
+_Em construção._
+<!-- praticas:fim -->
+
+### Contato
+<!-- contato:inicio -->
+_Em construção._
+<!-- contato:fim -->

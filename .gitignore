@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+instance/
+logs/
+.vscode/
+.idea/
+
+# Planejamento interno (não versionar)
+TICKETS_PARTE2.md
