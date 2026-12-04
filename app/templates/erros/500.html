@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Erro 500{% endblock %}
+{% block content %}
+<section class="text-center py-5">
+  <h1 class="display-4">500 — Erro interno do servidor</h1>
+  <p>Não foi possível concluir a solicitação. Tente novamente mais tarde.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Voltar ao início</a>
+</section>
+{% endblock %}

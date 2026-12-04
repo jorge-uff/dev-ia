@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Mensagens recebidas{% endblock %}
+{% block content %}
+<h1>Mensagens recebidas</h1>
+<a class="btn btn-outline-secondary mb-3" href="{{ url_for('contato.index') }}">Voltar ao contato</a>
+{% for mensagem in mensagens %}
+<article class="card mb-3">
+  <div class="card-body">
+    <h2 class="h5 text-break">{{ mensagem.assunto }}</h2>
+    <p class="text-muted text-break">{{ mensagem.nome }} · {{ mensagem.criado_em.strftime('%d/%m/%Y %H:%M') }} UTC</p>
+    <p class="text-break mb-0" style="white-space: pre-wrap">{{ mensagem.texto }}</p>
+  </div>
+</article>
+{% else %}
+<p class="text-muted">Nenhuma mensagem recebida até o momento.</p>
+{% endfor %}
+{% endblock %}

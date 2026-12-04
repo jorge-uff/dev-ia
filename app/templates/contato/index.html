@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Contato{% endblock %}
+{% block content %}
+<h1>Contato e sugestões</h1>
+<p class="text-muted">Envie dúvidas, comentários ou sugestões sobre o DevIA. Não inclua dados sensíveis.</p>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {% for campo in [form.nome, form.email, form.assunto, form.texto] %}
+  <div class="mb-3">
+    {{ campo.label(class_='form-label') }}
+    {% set classe = 'form-control is-invalid' if campo.errors else 'form-control' %}
+    {% if campo.name == 'texto' %}
+      {{ campo(class_=classe, rows=5, maxlength=2000) }}
+    {% elif campo.name == 'email' %}
+      {{ campo(class_=classe, type='email') }}
+    {% else %}
+      {{ campo(class_=classe) }}
+    {% endif %}
+    {% for erro in campo.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+  </div>
+  {% endfor %}
+  {{ form.submit(class_='btn btn-primary') }}
+  <a class="btn btn-outline-secondary" href="{{ url_for('contato.mensagens') }}">Mensagens recebidas</a>
+</form>
+{% endblock %}
