@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <h1 class="mb-4">{{ titulo }}</h1>
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.nome.label(class="form-label") }}
+        {% if form.nome.errors %}
+          {{ form.nome(class="form-control is-invalid") }}
+          <div class="invalid-feedback d-block">
+            {% for error in form.nome.errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ form.nome(class="form-control") }}
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.empresa.label(class="form-label") }}
+        {% if form.empresa.errors %}
+          {{ form.empresa(class="form-control is-invalid") }}
+          <div class="invalid-feedback d-block">
+            {% for error in form.empresa.errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ form.empresa(class="form-control") }}
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.ponto_forte.label(class="form-label") }}
+        {% if form.ponto_forte.errors %}
+          {{ form.ponto_forte(class="form-control is-invalid", rows=4) }}
+          <div class="invalid-feedback d-block">
+            {% for error in form.ponto_forte.errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ form.ponto_forte(class="form-control", rows=4) }}
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.codigo_aberto.label(class="form-label") }}
+        {% if form.codigo_aberto.errors %}
+          {{ form.codigo_aberto(class="form-select is-invalid") }}
+          <div class="invalid-feedback d-block">
+            {% for error in form.codigo_aberto.errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ form.codigo_aberto(class="form-select") }}
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.url_documentacao.label(class="form-label") }}
+        {% if form.url_documentacao.errors %}
+          {{ form.url_documentacao(class="form-control is-invalid", placeholder="https://...") }}
+          <div class="invalid-feedback d-block">
+            {% for error in form.url_documentacao.errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {{ form.url_documentacao(class="form-control", placeholder="https://...") }}
+        {% endif %}
+      </div>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <a href="{{ url_for('modelos.index') }}" class="btn btn-secondary">Cancelar</a>
+        {{ form.submit(class="btn btn-primary") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
