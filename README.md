@@ -99,5 +99,16 @@ _Em construção._
 
 ### Contato
 <!-- contato:inicio -->
-_Em construção._
+No menu superior, clique em **Contato**. Preencha nome, e-mail, assunto e mensagem
+(10 a 2000 caracteres) e clique em **Enviar mensagem**. O sistema valida os campos,
+salva a mensagem no banco SQLite e exibe uma confirmação.
+
+Clique em **Mensagens recebidas** para consultar as sugestões, da mais recente para
+a mais antiga. O e-mail é armazenado, mas não exibido na listagem pública.
+Não envie informações sensíveis: a listagem não exige autenticação nesta versão acadêmica.
+
+### Páginas de erro
+Um endereço inexistente exibe a página 404; uma falha interna exibe a página 500
+(com o modo debug desativado). Ambas oferecem um botão para voltar ao início e
+registram a ocorrência no log da aplicação.
 <!-- contato:fim -->
