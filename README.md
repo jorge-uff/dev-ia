@@ -83,12 +83,21 @@ as páginas; em telas pequenas ele fica recolhido no botão ☰.
 
 ### Comparativo de Modelos
 <!-- modelos:inicio -->
-_Em construção._
+- **Página:** o menu *Comparativo de Modelos* (`/modelos`) mostra uma tabela com os modelos de IA cadastrados, em ordem alfabética: nome, empresa, ponto forte, se é código aberto e um link para a documentação.
+- **Filtrar:** digite no campo *Filtrar modelos...* para mostrar apenas as linhas que contêm o texto digitado.
+- **Cadastrar:** clique em *+ Novo Modelo*, preencha nome (2 a 80 caracteres, sem repetir um nome existente), empresa (2 a 80), ponto forte (5 a 200), código aberto (*Sim*, *Não* ou *Parcialmente*) e, opcionalmente, a URL da documentação. Clique em *Salvar*. Campos inválidos são destacados com a mensagem de erro.
+- **Código aberto:** aparece como etiqueta verde (*Sim*), vermelha (*Não*) ou amarela (*Parcialmente*).
+- **Documentação:** o botão *Ir* abre a documentação do modelo em uma nova aba (aparece "-" quando não há URL).
+- **Editar:** clique em *Editar* na linha do modelo, altere os campos e clique em *Salvar*.
+- **Excluir:** clique em *Excluir* e confirme na janela que aparece.
 <!-- modelos:fim -->
 
 ### Engenharia de Prompt
 <!-- prompts:inicio -->
-_Em construção._
+- **Página:** o menu *Engenharia de Prompt* (`/prompts`) apresenta as técnicas de prompt em um accordion: clique em cada técnica para ver a explicação e um exemplo.
+- **Montar um prompt:** em *Monte seu prompt*, escolha a linguagem (Python, JavaScript, Java, C, C# ou *Outras*), descreva a tarefa (5 a 300 caracteres) e o nível de detalhe da resposta (*Só o código*, *Código comentado* ou *Passo a passo*). Clique em *Gerar prompt*.
+- **Resultado:** o prompt gerado aparece em destaque logo abaixo do formulário e é salvo no histórico. Use o botão *Copiar* para levá-lo à área de transferência e colá-lo na ferramenta de IA. Com a opção *Outras*, o prompt pede que a IA escolha a linguagem mais adequada.
+- **Histórico:** clique em *Ver histórico* (`/prompts/historico`) para ver os prompts gerados, do mais recente para o mais antigo, com linguagem, nível de detalhe e data (UTC). Cada prompt tem os botões *Copiar* e *Excluir* (com confirmação).
 <!-- prompts:fim -->
 
 ### Boas Práticas e Ética
