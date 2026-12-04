@@ -39,7 +39,7 @@ def novo():
 
 @bp.route("/<int:id>/editar", methods=["GET", "POST"])
 def editar(id):
-    modelo = ModeloIA.query.get_or_404(id)
+    modelo = db.get_or_404(ModeloIA, id)
     form = ModeloForm()
 
     if form.validate_on_submit():
@@ -70,7 +70,7 @@ def editar(id):
 
 @bp.route("/<int:id>/excluir", methods=["POST"])
 def excluir(id):
-    modelo = ModeloIA.query.get_or_404(id)
+    modelo = db.get_or_404(ModeloIA, id)
     nome = modelo.nome
     db.session.delete(modelo)
     db.session.commit()
