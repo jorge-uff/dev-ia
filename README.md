@@ -12,11 +12,11 @@ em uma aplicação dinâmica com persistência de dados.
 
 | Integrante | Responsabilidade |
 |---|---|
-| Jorge | Base do projeto: estrutura, configuração (`.env`), banco, log, template base, página inicial, deploy e README |
-| Touchon | Comparativo de Modelos (`app/modelos`): model `ModeloIA`, form `ModeloForm`, CRUD |
-| Theodoro | Engenharia de Prompt (`app/prompts`): models `Tecnica` e `Prompt`, form `PromptForm`, histórico |
-| Luis | Boas Práticas (`app/praticas`): models `ItemChecklist` e `Avaliacao`, form `ChecklistForm`, histórico |
-| Murilo | Contato (`app/contato`): model `Mensagem`, form `ContatoForm`; páginas de erro (`app/erros`) |
+| Jorge Coutinho | Base do projeto: estrutura, configuração (`.env`), banco, log, template base, página inicial, deploy e README |
+| Daniel Touchon | Comparativo de Modelos (`app/modelos`): model `ModeloIA`, form `ModeloForm`, CRUD |
+| Theodoro Ribeiro| Engenharia de Prompt (`app/prompts`): models `Tecnica` e `Prompt`, form `PromptForm`, histórico |
+| Luis Texeira | Boas Práticas (`app/praticas`): models `ItemChecklist` e `Avaliacao`, form `ChecklistForm`, histórico |
+| Murilo Cassuce| Contato (`app/contato`): model `Mensagem`, form `ContatoForm`; páginas de erro (`app/erros`) |
 
 ## Tecnologias
 
