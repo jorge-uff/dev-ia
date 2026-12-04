@@ -94,7 +94,10 @@ _Em construção._
 
 ### Boas Práticas e Ética
 <!-- praticas:inicio -->
-_Em construção._
+- **Página:** o menu *Boas Práticas* (`/boas-praticas`) mostra o ciclo de vida e a ética no uso de IA, seguidos do checklist.
+- **Avaliar um projeto:** informe o nome do projeto, marque os itens do checklist (a barra de progresso atualiza na hora) e clique em *Salvar avaliação*. O percentual é calculado no servidor; a mensagem fica verde com 100% e amarela com menos.
+- **Histórico:** `/boas-praticas/historico` lista as avaliações (projeto, data, percentual e itens marcados), da mais recente para a mais antiga.
+- **Detalhe:** clique em *Detalhes* para ver quais itens foram marcados (verde) e quais não foram (vermelho).
 <!-- praticas:fim -->
 
 ### Contato
