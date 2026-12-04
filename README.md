@@ -3,12 +3,11 @@
 Aplicação Web em Flask (Trabalho 2 de Desenvolvimento Web) que transforma o site estático do Trabalho 1
 em uma aplicação dinâmica com persistência de dados.
 
-- **Aplicação em execução:** _link do PythonAnywhere_
-- **Código:** _link do GitHub_
+- **Aplicação em execução:** https://jorgecoutinho.pythonanywhere.com/
 
 ## Grupo
 
-**Nome do grupo:** _a definir_
+**Nome do grupo: Jorge Coutinho, Daniel Touchon, Theodoro Ribeiro, Luis Texeira e Murilo Cassuce
 
 | Integrante | Responsabilidade |
 |---|---|
