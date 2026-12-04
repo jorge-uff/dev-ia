@@ -10,19 +10,6 @@ if (filtro) {
   });
 }
 
-const form = document.getElementById("form-prompt");
-if (form) {
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const linguagem = document.getElementById("linguagem").value;
-    const tarefa = document.getElementById("tarefa").value;
-    const resultado = document.getElementById("resultado-prompt");
-    resultado.textContent = 'Estou usando ' + linguagem + '. Crie um código para ' + tarefa +
-      '. Explique passo a passo e inclua comentários em português.';
-    resultado.classList.remove("d-none");
-  });
-}
-
 const checks = document.querySelectorAll("#checklist input");
 const barra = document.getElementById("barra");
 checks.forEach(function (check) {

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Histórico de prompts{% endblock %}
+
+{% block content %}
+<h1>Histórico de prompts</h1>
+<a class="btn btn-outline-secondary mb-3" href="{{ url_for('prompts.index') }}">Gerar novo prompt</a>
+
+{% for prompt in prompts %}
+<article class="card mb-3">
+  <div class="card-body">
+    <p class="text-muted small mb-2">
+      {{ prompt.linguagem }} · {{ prompt.nivel_detalhe }} · {{ prompt.criado_em.strftime('%d/%m/%Y %H:%M') }} UTC
+    </p>
+    <p id="prompt-{{ prompt.id }}" class="text-break mb-3">{{ prompt.texto_gerado }}</p>
+    <button type="button" class="btn btn-sm btn-outline-dark btn-copiar" data-alvo="#prompt-{{ prompt.id }}">Copiar</button>
+    <form method="post" action="{{ url_for('prompts.excluir', id=prompt.id) }}" class="d-inline"
+          onsubmit="return confirm('Excluir este prompt?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p class="text-muted">Nenhum prompt gerado até o momento.</p>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prompts.js') }}"></script>
+{% endblock %}

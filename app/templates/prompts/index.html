@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Engenharia de Prompt{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">Engenharia de Prompt para Código</h1>
+<p class="text-muted">Clique em cada técnica para ver a explicação e um exemplo.</p>
+
+<div class="accordion" id="tecnicas">
+  {% for tecnica in tecnicas %}
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button"
+              data-bs-toggle="collapse" data-bs-target="#t{{ tecnica.id }}">
+        {{ loop.index }}. {{ tecnica.titulo }}
+      </button>
+    </h2>
+    <div id="t{{ tecnica.id }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}"
+         data-bs-parent="#tecnicas">
+      <div class="accordion-body">
+        {{ tecnica.descricao }}
+        <pre class="exemplo">{{ tecnica.exemplo }}</pre>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">Nenhuma técnica cadastrada. Execute <code>python seed.py</code>.</p>
+  {% endfor %}
+</div>
+
+<h2 class="h4 mt-5">Monte seu prompt</h2>
+<form method="post" class="row g-3" novalidate>
+  {{ form.hidden_tag() }}
+
+  <div class="col-12 col-md-4">
+    {{ form.linguagem.label(class_="form-label") }}
+    {{ form.linguagem(class_="form-select" ~ (" is-invalid" if form.linguagem.errors else "")) }}
+    {% for erro in form.linguagem.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+  </div>
+
+  <div class="col-12 col-md-8">
+    {{ form.tarefa.label(class_="form-label") }}
+    {{ form.tarefa(class_="form-control" ~ (" is-invalid" if form.tarefa.errors else ""),
+                   rows=3, maxlength=300, placeholder="Ex: ler um arquivo CSV e somar uma coluna") }}
+    {% for erro in form.tarefa.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+  </div>
+
+  <div class="col-12">
+    <div class="form-label">{{ form.nivel_detalhe.label.text }}</div>
+    {% for opcao in form.nivel_detalhe %}
+    <div class="form-check form-check-inline">
+      {{ opcao(class_="form-check-input") }}
+      {{ opcao.label(class_="form-check-label") }}
+    </div>
+    {% endfor %}
+    {% for erro in form.nivel_detalhe.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
+  </div>
+
+  <div class="col-12">
+    {{ form.submit(class_="btn btn-dark") }}
+    <a class="btn btn-outline-secondary" href="{{ url_for('prompts.historico') }}">Ver histórico</a>
+  </div>
+</form>
+
+{% if resultado %}
+<div class="alert alert-success mt-4">
+  <div class="d-flex justify-content-between align-items-start gap-3">
+    <div id="resultado-prompt" class="text-break flex-grow-1">{{ resultado.texto_gerado }}</div>
+    <button type="button" class="btn btn-sm btn-outline-dark btn-copiar" data-alvo="#resultado-prompt">Copiar</button>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prompts.js') }}"></script>
+{% endblock %}
