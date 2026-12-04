@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Histórico de avaliações{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Histórico de avaliações</h1>
+
+{% if avaliacoes %}
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>Projeto</th><th>Data</th><th>%</th><th>Itens marcados</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for a in avaliacoes %}
+      <tr>
+        <td>{{ a.projeto }}</td>
+        <td>{{ a.criado_em.strftime("%d/%m/%Y %H:%M") if a.criado_em else "-" }}</td>
+        <td><span class="badge {{ 'bg-success' if a.percentual == 100 else 'bg-warning text-dark' }}">{{ a.percentual }}%</span></td>
+        <td>{% if a.itens %}{{ a.itens | map(attribute="texto") | join(", ") }}{% else %}<span class="text-muted">Nenhum</span>{% endif %}</td>
+        <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('praticas.detalhe', id=a.id) }}">Detalhes</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">Nenhuma avaliação salva ainda.</p>
+{% endif %}
+
+<a href="{{ url_for('praticas.index') }}" class="btn btn-primary">Nova avaliação</a>
+{% endblock %}

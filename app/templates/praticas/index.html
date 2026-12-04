@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Boas Práticas e Ética{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Boas Práticas e Uso Ético</h1>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <h2 class="h4">Integração no ciclo de vida</h2>
+    <ul class="list-group">
+      <li class="list-group-item"><strong>Planejamento:</strong> use IA para levantar requisitos e casos de teste.</li>
+      <li class="list-group-item"><strong>Desenvolvimento:</strong> gere trechos pequenos e revise cada um.</li>
+      <li class="list-group-item"><strong>Testes:</strong> peça testes unitários, mas confira se cobrem os casos certos.</li>
+      <li class="list-group-item"><strong>Revisão:</strong> código gerado passa pelo mesmo code review que qualquer outro.</li>
+    </ul>
+  </div>
+  <div class="col-12 col-lg-6">
+    <h2 class="h4">Ética e segurança</h2>
+    <ul class="list-group">
+      <li class="list-group-item">Nunca cole senhas, chaves de API ou dados de clientes no prompt.</li>
+      <li class="list-group-item">Verifique licenças de código sugerido.</li>
+      <li class="list-group-item">Seja transparente com a equipe sobre o uso de IA.</li>
+      <li class="list-group-item">Você continua responsável pelo código que entrega.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="h4 mt-5">Checklist rápido</h2>
+<p class="text-muted">Marque os itens antes de enviar código gerado por IA e salve a avaliação:</p>
+
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.projeto.label(class="form-label") }}
+    {{ form.projeto(class="form-control" ~ (" is-invalid" if form.projeto.errors else ""), maxlength=100) }}
+    {% for erro in form.projeto.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+  </div>
+
+  <div id="checklist">
+    {% for sub in form.itens %}
+    <div class="form-check">
+      {{ sub(class="form-check-input") }}
+      {{ sub.label(class="form-check-label") }}
+    </div>
+    {% endfor %}
+  </div>
+  {% for erro in form.itens.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
+
+  <div class="progress mt-3 mb-3" style="height: 24px;">
+    <div id="barra" class="progress-bar bg-info" style="width: 0%">0%</div>
+  </div>
+
+  {{ form.submit(class="btn btn-primary") }}
+  <a href="{{ url_for('praticas.historico') }}" class="btn btn-outline-secondary">Ver histórico</a>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/praticas.js') }}"></script>
+{% endblock %}
