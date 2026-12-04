@@ -12,7 +12,7 @@ em uma aplicação dinâmica com persistência de dados.
 
 | Integrante | Responsabilidade |
 |---|---|
-| Jorge Coutinho | Base do projeto: estrutura, configuração (`.env`), banco, log, template base, página inicial, deploy e README |
+| Jorge Coutinho | Base do projeto: estrutura, configuração (`.env`), banco, log, template base, página inicial, fix forms, deploy e README |
 | Daniel Touchon | Comparativo de Modelos (`app/modelos`): model `ModeloIA`, form `ModeloForm`, CRUD |
 | Theodoro Ribeiro| Engenharia de Prompt (`app/prompts`): models `Tecnica` e `Prompt`, form `PromptForm`, histórico |
 | Luis Texeira | Boas Práticas (`app/praticas`): models `ItemChecklist` e `Avaliacao`, form `ChecklistForm`, histórico |
